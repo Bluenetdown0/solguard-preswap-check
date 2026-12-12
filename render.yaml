@@ -1,0 +1,16 @@
+# Render fallback deployment (free web service).
+# Vercel is the primary route (see DEPLOY.md): no spin-down for judges.
+# On Render, set COINGECKO_API_KEY in the dashboard, never in this file.
+services:
+  - type: web
+    name: solguard-preswap-check
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: COINGECKO_API_KEY
+        sync: false
+      - key: SOLANA_RPC_URL
+        value: https://api.mainnet-beta.solana.com

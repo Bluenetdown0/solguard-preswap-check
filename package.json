@@ -1,0 +1,1 @@
+{"description":"SolGuard Pre-Swap Check: plain-language rug-pattern report for a Solana token before you buy. CoinGecko onchain data plus Solana RPC authority cross-check. Read-only, no wallet connection.","engines":{"node":">=18"},"license":"MIT","name":"solguard-preswap-check","private":true,"scripts":{"start":"node server.js","test":"node test/run-tests.js"},"version":"1.0.0"}
