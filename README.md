@@ -5,7 +5,7 @@ Paste a Solana token address **before** you buy. Get a plain-language risk repor
 Read-only throughout. No wallet connection, no signing, no custody. Built phone-first for the people most exposed to rug patterns: retail buyers on mobile, including the Nigerian Solana community SolGuard NG serves.
 
 **Live demo:** https://solguard-preswap-check.vercel.app
-**Demo video:** [add video URL]
+**Demo video:** https://youtu.be/GiAONcxZdBs
 **Track:** Consumer Apps, Superteam x CoinGecko "Long Tail" hackathon
 
 ## What it does
