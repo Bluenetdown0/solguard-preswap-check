@@ -17,6 +17,18 @@ Read-only throughout. No wallet connection, no signing, no custody. Built phone-
 
 Two built-in demo reports (rug pattern and healthy token, clearly labelled as sample data) show the format even before live data is switched on.
 
+## Screenshots
+
+The home screen, a labelled demo report, and two live checks from 12 Dec 2026. Live scores move with market data, so opening the app may show different numbers.
+
+![SolGuard Pre-Swap Check home screen](docs/screenshots/home.png)
+
+![Demo rug-pattern report scoring 6 out of 100](docs/screenshots/demo-rug-pattern.png)
+
+![Live USDC check scoring 88 out of 100 on 12 Dec 2026](docs/screenshots/live-usdc-check.png)
+
+![Live young-token check scoring 57 out of 100 on 12 Dec 2026](docs/screenshots/live-young-token-check.png)
+
 ## How the CoinGecko API is used
 
 CoinGecko onchain data is the core of every report. All calls are server-side; the API key lives in an environment variable and never reaches the browser or git.
@@ -98,7 +110,7 @@ npm test
 
 ## Deployment
 
-Primary route is Vercel (static page plus one serverless function at `api/check.js`, environment variable set in the dashboard). A Render fallback is included (`render.yaml`, runs `server.js`). Full phone-friendly steps are in `DEPLOY.md`.
+Primary route is Vercel (static page plus one serverless function at `api/check.js`, environment variable set in the dashboard). A Render fallback is included (`render.yaml`, runs `server.js`).
 
 ## Project layout
 
@@ -112,6 +124,7 @@ lib/solana.js     Solana RPC mint authority cross-check
 api/check.js      Vercel serverless entry
 server.js         local / Render server (static allowlist, rate limit)
 test/             fixture tests, no API key needed
+docs/screenshots/ README screenshots (home, demo and live checks)
 ```
 
 ## Team
