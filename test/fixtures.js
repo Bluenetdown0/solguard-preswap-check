@@ -82,6 +82,81 @@ const healthy = {
   ] }, // sell share 6800/14900 = 0.456
 };
 
+// An established issuer-backed token, modelled on live USDC numbers from
+// 12 Dec 2026: live mint and freeze authority, $296M liquidity, $69.7B
+// market cap, 9.68M holders, deepest pool only ~23h old, top-10 at 42%
+// with one 22% wallet (exchange/custodian pattern). Maturity scaling must
+// keep this out of Avoid while still showing every flag honestly.
+const established = {
+  info: { data: { attributes: {
+    name: 'USD Coin', symbol: 'USDC', gt_score: 90,
+    mint_authority: 'IssuerMint111111111111111111111111111111111',
+    freeze_authority: 'IssuerFreeze1111111111111111111111111111111', is_honeypot: false,
+    holders: { count: 9680000, distribution_percentage: { top_10: '42.0' } },
+  } } },
+  token: { data: { attributes: {
+      name: 'USD Coin', symbol: 'USDC', price_usd: '1.00',
+      fdv_usd: '69700000000', market_cap_usd: '69700000000',
+      total_reserve_in_usd: '296000000', volume_usd: { h24: '900000000' },
+    } },
+    included: [{ id: 'solana_PoolAddr333333333333333333333333333333333', attributes: {
+      reserve_in_usd: '296000000', pool_created_at: hoursAgo(23), dex_id: 'orca',
+      transactions: { h24: { buys: 50000, sells: 48000 } },
+    } }] },
+  topHolders: { data: { attributes: { holders: [
+    { rank: 1, address: 'Exchange1', label: null, percentage: '22.0' },
+    { rank: 2, address: 'Exchange2', label: null, percentage: '6.0' },
+    { rank: 3, address: 'Custodian1', label: null, percentage: '4.0' },
+    { rank: 4, address: 'Custodian2', label: null, percentage: '3.0' },
+    { rank: 5, address: 'Wallet5', label: null, percentage: '2.0' },
+    { rank: 6, address: 'Wallet6', label: null, percentage: '1.5' },
+    { rank: 7, address: 'Wallet7', label: null, percentage: '1.2' },
+    { rank: 8, address: 'Wallet8', label: null, percentage: '1.0' },
+    { rank: 9, address: 'Wallet9', label: null, percentage: '0.8' },
+    { rank: 10, address: 'Wallet10', label: null, percentage: '0.5' },
+  ] } } },
+  trades: { data: [
+    { attributes: { kind: 'buy', volume_in_usd: '520000' } },
+    { attributes: { kind: 'sell', volume_in_usd: '480000' } },
+  ] }, // sell share 0.48
+};
+
+// A young, small token with the same authority flags as the established
+// one. Maturity scaling must NOT rescue it: full penalties, Avoid verdict.
+const young = {
+  info: { data: { attributes: {
+    name: 'Fresh Launch Coin', symbol: 'FRESH', gt_score: 35,
+    mint_authority: 'DevWallet2222222222222222222222222222222222',
+    freeze_authority: 'DevWallet2222222222222222222222222222222222', is_honeypot: false,
+    holders: { count: 210, distribution_percentage: { top_10: '55.0' } },
+  } } },
+  token: { data: { attributes: {
+      name: 'Fresh Launch Coin', symbol: 'FRESH', price_usd: '0.0003',
+      fdv_usd: '300000', market_cap_usd: '300000',
+      total_reserve_in_usd: '8000', volume_usd: { h24: '25000' },
+    } },
+    included: [{ id: 'solana_PoolAddr444444444444444444444444444444444', attributes: {
+      reserve_in_usd: '8000', pool_created_at: hoursAgo(3), dex_id: 'raydium',
+      transactions: { h24: { buys: 90, sells: 210 } },
+    } }] },
+  topHolders: { data: { attributes: { holders: [
+    { rank: 1, address: 'Dev1', label: null, percentage: '24.0' },
+    { rank: 2, address: 'Whale2', label: null, percentage: '12.0' },
+    { rank: 3, address: 'Whale3', label: null, percentage: '8.0' },
+    { rank: 4, address: 'Whale4', label: null, percentage: '5.0' },
+    { rank: 5, address: 'Whale5', label: null, percentage: '3.0' },
+    { rank: 6, address: 'Whale6', label: null, percentage: '1.5' },
+    { rank: 7, address: 'Whale7', label: null, percentage: '0.8' },
+    { rank: 8, address: 'Whale8', label: null, percentage: '0.4' },
+    { rank: 9, address: 'Whale9', label: null, percentage: '0.2' },
+    { rank: 10, address: 'Whale10', label: null, percentage: '0.1' },
+  ] } } },
+  trades: { data: [
+    { attributes: { kind: 'sell', volume_in_usd: '700' } },
+    { attributes: { kind: 'buy', volume_in_usd: '300' } },
+  ] }, // sell share 0.70
+};
+
 // Build a mock cg(path) from a fixture set. failPaths: substrings that throw.
 function mockCg(fx, failPaths = []) {
   return async (path) => {
@@ -107,4 +182,4 @@ function mintAccountBase64({ mintLive, freezeLive, decimals = 6 }) {
   return buf.toString('base64');
 }
 
-module.exports = { rug, healthy, mockCg, mintAccountBase64 };
+module.exports = { rug, healthy, established, young, mockCg, mintAccountBase64 };

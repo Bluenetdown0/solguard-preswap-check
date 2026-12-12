@@ -8,7 +8,7 @@ const { parseTopHolders, parseTrades, isValidSolanaAddress } = require('../norma
 const { parseMintAccount } = require('../lib/solana.js');
 const { checkToken } = require('../lib/check.js');
 const { handleCheck } = require('../lib/handler.js');
-const { rug, healthy, mockCg, mintAccountBase64 } = require('./fixtures.js');
+const { rug, healthy, established, young, mockCg, mintAccountBase64 } = require('./fixtures.js');
 
 let passed = 0;
 function ok(name, fn) {
@@ -126,6 +126,47 @@ function ok(name, fn) {
     console.log('    demo rug:', rugDemo.score, '| demo healthy:', healthyDemo.score);
     assert.ok(rugDemo.score < 30 && rugDemo.verdict.startsWith('Avoid'));
     assert.ok(healthyDemo.score >= 90);
+  });
+
+  await ok('established issuer-backed token is not Avoid (maturity scaling)', async () => {
+    const r = await checkToken('EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', { cg: mockCg(established), rpcUrl: null });
+    console.log('    established score:', r.score, '-', r.verdict, '| maturity points:', r.maturityPoints);
+    assert.strictEqual(r.maturityPoints, 9);
+    assert.ok(r.score >= 75, 'score ' + r.score);
+    assert.ok(!r.verdict.startsWith('Avoid'));
+    // Flags are scaled and explained, never hidden.
+    const mint = r.flags.find(f => /Mint authority/.test(f.text));
+    const freeze = r.flags.find(f => /Freeze authority/.test(f.text));
+    assert.ok(mint && mint.points <= 5 && /issuer-trust/.test(mint.text), JSON.stringify(mint));
+    assert.ok(freeze && freeze.points <= 5 && /issuer/.test(freeze.text), JSON.stringify(freeze));
+    const pool = r.flags.find(f => /deepest pool/.test(f.text));
+    assert.ok(pool && pool.points === 0, JSON.stringify(pool));
+    const conc = r.flags.find(f => /Top 10 holders control 42%/.test(f.text));
+    assert.ok(conc && conc.points <= 5, JSON.stringify(conc));
+  });
+
+  await ok('young token with same authority flags still scores low', async () => {
+    const r = await checkToken('So11111111111111111111111111111111111111112', { cg: mockCg(young), rpcUrl: null });
+    console.log('    young score:', r.score, '-', r.verdict, '| maturity points:', r.maturityPoints);
+    assert.strictEqual(r.maturityPoints, 0);
+    assert.ok(r.score < 30, 'score ' + r.score);
+    assert.ok(r.verdict.startsWith('Avoid'));
+    const mint = r.flags.find(f => /Mint authority is still live/.test(f.text));
+    assert.ok(mint && mint.points === 25 && mint.level === 'high', JSON.stringify(mint));
+  });
+
+  await ok('maturity scaling is earned by scale, not by FDV or name', () => {
+    // Inflated FDV with thin liquidity and few holders earns nothing.
+    const inflated = scoreToken({ mintAuthorityLive: true, freezeAuthorityLive: true,
+      liquidityUsd: 40000, fdvUsd: 600000000, holdersCount: 900, poolAgeHours: 10,
+      top10HolderPct: 50, largestHolderPct: 20, gtScore: 45, sellPressure: 0.6 });
+    assert.strictEqual(inflated.maturityPoints, 0);
+    assert.ok(inflated.score < 30 && inflated.verdict.startsWith('Avoid'));
+    // Same flags at genuinely larger scale score strictly higher.
+    const bigger = scoreToken({ mintAuthorityLive: true, freezeAuthorityLive: true,
+      liquidityUsd: 2000000, marketCapUsd: 200000000, holdersCount: 150000, poolAgeHours: 20,
+      top10HolderPct: 45, largestHolderPct: 15, gtScore: 70, sellPressure: 0.5 });
+    assert.ok(bigger.maturityPoints >= 6 && bigger.score >= 50, 'score ' + bigger.score);
   });
 
   console.log(`\nAll ${passed} tests passed.`);

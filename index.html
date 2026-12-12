@@ -67,6 +67,7 @@
       <li>One wallet over 20%: -10. Over 10%: -5. Developer holding over 10%: -12.</li>
       <li>Under 100 holders: -8. GT Score under 40: -10.</li>
       <li>Sellers over 75% of recent traded value: -12. Over 65%: -8. Over 55%: -4.</li>
+      <li><b>Maturity scaling:</b> authority, pool-age and concentration penalties scale down as a token proves scale, because they mean different things at different sizes. Live mint authority on a day-one launch is a rug lever; on a token with hundreds of millions in liquidity and millions of holders it is an issuer-trust question. Maturity is scored 0 to 9 from liquidity (up to 3 points at $50K / $500K / $5M), market cap (3 points at $5M / $50M / $500M) and holders (3 points at 2,000 / 20,000 / 200,000). At 9 points a -25 authority flag costs -3 and a young deepest pool costs nothing, with the flag text explaining why. Young or small tokens pay full price. No token is whitelisted by name; any token earns the same scaling at the same scale.</li>
     </ul>
     <p><small>75+ looks comparatively clean. 50 to 74: proceed only small, eyes open. 30 to 49: high risk. Under 30: avoid. A high score is not a guarantee and never makes a token safe, it only means the common rug patterns were not found.</small></p>
   </details>

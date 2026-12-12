@@ -4,7 +4,7 @@ Paste a Solana token address **before** you buy. Get a plain-language risk repor
 
 Read-only throughout. No wallet connection, no signing, no custody. Built phone-first for the people most exposed to rug patterns: retail buyers on mobile, including the Nigerian Solana community SolGuard NG serves.
 
-**Live demo:** [add deployed URL]
+**Live demo:** https://solguard-preswap-check.vercel.app
 **Demo video:** [add video URL]
 **Track:** Consumer Apps, Superteam x CoinGecko "Long Tail" hackathon
 
@@ -48,7 +48,9 @@ Every token starts at 100. Deductions: live mint authority -25, live freeze auth
 
 Bands: 75+ looks comparatively clean, 50 to 74 proceed only small, 30 to 49 high risk, under 30 avoid. A high score never makes a token safe; it only means the common rug patterns were not found. Not financial advice.
 
-The engine is covered by fixture tests (`npm test`): a rug-pattern token scores 2/100 (Avoid), a healthy token scores 100/100, and partial API failures still produce an honest report.
+**Maturity scaling.** Some flags mean different things at different scales, so authority, pool-age and concentration penalties scale down as a token proves scale. Live mint/freeze authority on a day-one launch is a rug lever; on a token with hundreds of millions in liquidity and millions of holders it is an issuer-trust question. A deepest pool that is a day old is a launch signal for a small token and a new venue for a huge one. Top-10 concentration across millions of holders mostly reflects exchange and custodian wallets. Maturity is scored 0 to 9 from three independent signals, 0 to 3 points each: liquidity ($50K / $500K / $5M), market cap ($5M / $50M / $500M; FDV is deliberately not used, low-float FDV is easy to inflate) and holders (2,000 / 20,000 / 200,000). Penalty multipliers fall as maturity rises: at 9 points a -25 authority flag costs -3, concentration penalties cost a quarter, and pool age costs nothing, with each flag's text explaining the context. Young or small tokens (0 to 2 points) pay full price with the original wording. Nothing is whitelisted by name or ticker; any token earns the same scaling by reaching the same scale, and every scaled deduction still shows its points. This was added on 12 Dec 2026 after live testing showed USDC scoring 18/100 "Avoid" on technically true but context-free flags; it now scores in the clean band with the issuer-trust caveats shown.
+
+The engine is covered by fixture tests (`npm test`): a rug-pattern token scores 2/100 (Avoid), a healthy token scores 100/100, an established issuer-backed profile modelled on live USDC numbers scores 88/100 with scaled, explained flags, a young token with the same authority flags still scores 0/100 (Avoid), and partial API failures still produce an honest report.
 
 ## New-feature disclosure (existing project rule)
 
