@@ -86,7 +86,7 @@ function esc(s) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
   });
 }
-function money(n) {
+function moneyFmt(n) {
   if (n == null) return 'unknown';
   if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
   if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
@@ -113,7 +113,7 @@ function render(title, sub, r, t) {
   var metrics = '';
   if (t && (t.liquidityUsd != null || t.top10HolderPct != null)) {
     metrics = '<div class="grid">'
-      + '<div class="metric"><b>' + money(t.liquidityUsd) + '</b><span>Liquidity</span></div>'
+      + '<div class="metric"><b>' + moneyFmt(t.liquidityUsd) + '</b><span>Liquidity</span></div>'
       + '<div class="metric"><b>' + age(t.poolAgeHours) + '</b><span>Main pool age</span></div>'
       + '<div class="metric"><b>' + pct(t.top10HolderPct) + '</b><span>Top 10 holders</span></div>'
       + '<div class="metric"><b>' + pct(t.largestHolderPct) + '</b><span>Largest wallet</span></div>'
